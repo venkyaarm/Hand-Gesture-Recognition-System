@@ -1,0 +1,55 @@
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.app {
+  margin-top: 40px;
+}
+
+.camera-box {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.camera-box img {
+  width: 620px;
+  border-radius: 14px;
+  border: 3px solid #38bdf8;
+}
+
+.result {
+  margin-top: 25px;
+}
+
+.result span {
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+.result h2 {
+  font-size: 28px;
+  color: #22c55e;
+}
+.volume {
+  margin: 15px auto;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.volume.off {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.volume.on {
+  background: #22c55e;
+  color: #022c22;
+}

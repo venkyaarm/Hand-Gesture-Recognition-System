@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hand Gesture Recognition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="app">
+    <h1>Hand Gesture Recognition</h1>
+
+    <!-- 🔊 Volume Button -->
+    <button id="volumeBtn" class="volume off">🔇 Voice Off</button>
+
+    <div class="camera-box">
+      <img src="/video" alt="Gesture Stream">
+    </div>
+
+    <div class="result">
+      <span>Detected Gesture:</span>
+      <h2 id="gesture">Detecting...</h2>
+    </div>
+  </div>
+
+  <script>
+    let voiceEnabled = false;
+    let lastGesture = "";
+
+    const volumeBtn = document.getElementById("volumeBtn");
+    const gestureText = document.getElementById("gesture");
+
+    // 🔊 Toggle voice
+    volumeBtn.onclick = () => {
+      voiceEnabled = !voiceEnabled;
+      volumeBtn.innerText = voiceEnabled ? "🔊 Voice On" : "🔇 Voice Off";
+      volumeBtn.className = voiceEnabled ? "volume on" : "volume off";
+    };
+
+    // 🎤 Speak function
+    function speak(text) {
+      if (!voiceEnabled || !text || text === "No Hand") return;
+
+      window.speechSynthesis.cancel(); // stop previous
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      speechSynthesis.speak(utterance);
+    }
+
+    // 🔁 Fetch gesture
+    setInterval(async () => {
+      const res = await fetch("/gesture");
+      const data = await res.json();
+      gestureText.innerText = data.gesture;
+
+      // Speak ONLY if changed
+      if (data.gesture !== lastGesture) {
+        speak(data.gesture);
+        lastGesture = data.gesture;
+      }
+    }, 500);
+  </script>
+</body>
+</html>
